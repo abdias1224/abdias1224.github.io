@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdias Fuentes · ENG360 Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a young engineer's build log — confident, specific, hands-on.
+   IDEA: an engineering drawing sheet: title block, grid paper, part callouts.
+   PICTURE: the finished robot itself, big, framed like a drawing view.
+   COLOUR and TYPE: printed-PLA red, aluminium silver, MDF tan, plot-ink blue; Barlow Condensed + Barlow.
+   LAYOUT: sticky nav, hero, project index, project page (video, story, timeline, gallery, parts), about. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f6fa,#0c1420);--paper:light-dark(#ffffff,#131e2e);--ink:light-dark(#0f1b2d,#e6ecf4);--soft:light-dark(#4d5b6e,#9fb0c4);
+--red:#0e9f9a;--redink:light-dark(#0a7773,#45d4cf);--blue:light-dark(#2d4fd6,#93a8ff);--mdf:light-dark(#dbe7f3,#1b2a40);
+--line:light-dark(#d9e1ea,#26354b);--grid:rgba(255,255,255,.07);--hero:#10304f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(44px,7vw,84px)}h2{font-size:clamp(32px,4.2vw,48px)}h3{font-size:24px}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--redink)}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+.scroll{overflow-x:auto}
+
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav .me{font-family:"Barlow Condensed";font-weight:700;font-size:22px;text-decoration:none;color:var(--ink);margin-right:auto;display:flex;align-items:center;gap:10px}
+nav .me i{width:14px;height:14px;background:var(--red);border-radius:3px;display:inline-block}
+nav a.l{color:var(--ink);text-decoration:none;font-weight:500;padding:10px 2px;border-bottom:2px solid transparent}
+nav a.l:hover,nav a.l:focus-visible{border-color:var(--red)}
+
+.hero{background-color:var(--hero);color:#fff;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero .tag{display:inline-block;background:var(--red);color:#fff;font-weight:600;padding:4px 12px;border-radius:4px;margin-bottom:18px}
+.hero p.lead{font-size:19px;color:#c6d5e6;margin-top:18px}
+.hero h1{color:#fff}
+.tb{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid rgba(255,255,255,.75);max-width:520px;background:rgba(255,255,255,.06)}
+.tb div{padding:8px 12px;border-left:1px solid rgba(255,255,255,.75)}.tb div:first-child{border-left:0}
+.tb small{display:block;color:#a9bed6;font-size:13px}.tb b{font-family:"Barlow Condensed";font-size:20px}
+.frame{position:relative;border:2px solid #fff;background:var(--mdf);padding:12px;box-shadow:10px 10px 0 var(--red)}
+.frame img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.frame .cap{position:absolute;left:-2px;bottom:-2px;background:#fff;color:#10304f;font-size:13px;padding:5px 10px}
+
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
+.card{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:18px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
+a.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.card img{width:100%;height:150px;object-fit:cover;border-radius:6px}
+.card .ph{height:150px;border-radius:6px;border:2px dashed var(--line);display:grid;place-items:center;color:var(--soft);font-family:"Barlow Condensed";font-size:42px}
+.card h3{margin:6px 0 6px}.card p{color:var(--soft);margin:0;font-size:15.5px}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--redink)}
+.pill.wip{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+
+.proj{background:var(--paper);border-block:1px solid var(--line)}
+.phead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end;margin-bottom:36px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.facts div{background:var(--paper);padding:12px 14px}.facts small{display:block;color:var(--soft);font-size:13px}.facts b{font-weight:600}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.vids figure{margin:0}.vids video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;border-radius:8px}
+figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.sub{margin:56px 0 18px}.sub p{color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+ul.how{padding-left:1.1em;margin:0}ul.how li{margin-bottom:8px}ul.how li::marker{color:var(--red)}
+
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--red)}
+.tl li{position:relative;padding:0 0 18px 22px}
+.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--paper);border:3px solid var(--red)}
+.tl time{font-family:"Barlow Condensed";font-weight:700;font-size:19px;white-space:nowrap;display:block}
+.tl span{color:var(--soft);font-size:15px}
+
+.steps{display:grid;gap:40px}
+.step{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.step h3{display:flex;gap:10px;align-items:baseline}.step h3 em{font-style:normal;color:var(--redink)}
+.step p{color:var(--soft);font-size:15.5px;margin-top:8px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.shots button{padding:0;border:0;background:none;cursor:zoom-in;border-radius:6px;overflow:hidden}
+.shots img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .3s}
+.shots button:hover img{transform:scale(1.04)}
+.shots button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:8px}
+.inputs div{background:var(--paper);padding:10px 14px}.inputs small{display:block;color:var(--soft);font-size:13px}.inputs b{font-weight:600}
+.mathblock{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:48px}
+.mathblock h3{display:flex;gap:10px;align-items:baseline;margin-bottom:10px}.mathblock h3 em{font-style:normal;color:var(--redink)}
+.diag{margin:0}.diag svg,.wheelfig svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px}
+.wheelfig{max-width:380px}
+.mathblock.one{grid-template-columns:minmax(0,1fr);max-width:760px}
+.eq{background:var(--bg);border-left:3px solid var(--red);padding:10px 14px;margin:12px 0 14px;font-size:17px;overflow-x:auto}
+.eq div{white-space:nowrap;padding:2px 0}
+.note{color:var(--soft);font-size:15px}
+.dl{display:flex;gap:14px;align-items:center;margin-top:16px;padding:14px 18px;min-height:44px;border:2px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);text-decoration:none;max-width:640px;transition:box-shadow .2s,transform .2s}
+.dl:hover,.dl:focus-visible{box-shadow:5px 5px 0 var(--red);transform:translate(-2px,-2px)}
+.dl svg{flex:none;color:var(--redink)}.dl span{display:grid;gap:2px}.dl small{color:var(--soft);font-size:14px}
+.res td:nth-child(2){white-space:nowrap}
+.callout{margin-top:48px;background:color-mix(in srgb,var(--red) 8%,var(--paper));border:2px solid var(--red);border-radius:10px;padding:clamp(18px,3vw,30px)}
+.callout h3{margin-bottom:10px}.callout p{margin:0;max-width:80ch}
+.cmp{min-width:720px}.cmp td:first-child{white-space:nowrap}.cmp td.bad{color:var(--redink);font-weight:600}.cmp td.good{font-weight:600}
+@media(max-width:600px){.cmp{min-width:0}}
+.shots.cad{grid-template-columns:minmax(0,1fr);max-width:620px}
+.shots.cad img{aspect-ratio:auto;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:6px;max-height:420px}
+
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+td:first-child{font-weight:600}
+
+.next{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;border:2px dashed var(--line);border-radius:12px;padding:clamp(20px,3vw,36px)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,900px);max-height:92vh}
+dialog::backdrop{background:rgba(10,10,12,.85)}
+dialog img{max-height:84vh;width:auto;margin:auto;border-radius:6px}
+dialog p{color:#eee;text-align:center;margin:10px auto 0;font-size:15px}
+.dx{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:22px;cursor:pointer}
+.dn{position:fixed;top:50%;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:22px;cursor:pointer;transform:translateY(-50%)}
+.dn.p{left:14px}.dn.n{right:14px}
+
+@media(max-width:860px){.mathblock{grid-template-columns:minmax(0,1fr)}.inputs{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .wrap,.phead,.two,.about .wrap{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:minmax(0,1fr)}.frame{max-width:440px}}
+@media(max-width:600px){.eq{font-size:16px}.eq div{white-space:normal}.vids{grid-template-columns:minmax(0,1fr);max-width:360px}.card{grid-template-columns:minmax(0,1fr)}.tb{grid-template-columns:minmax(0,1fr)}.tb div{border-left:0;border-top:1px solid rgba(255,255,255,.75)}.tb div:first-child{border-top:0}.next{grid-template-columns:minmax(0,1fr)}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft);font-weight:400}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="me" href="#top"><i></i>Abdias Fuentes</a>
+  <a class="l" href="#projects">Projects</a>
+  <a class="l" href="#cutter-robot">Cutter Robot</a>
+  <a class="l" href="#project-2">Cart</a>
+  <a class="l" href="#project-3">Door linkage</a>
+  <a class="l" href="#about">About</a>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <span class="tag">ENG360 · Boston University</span>
+    <h1>Abdias Fuentes<br>Engineering Portfolio</h1>
+    <p class="lead">I document the machines I design and build in ENG360 on this page: the CAD, the shop work, the testing and what I learned at each step.</p>
+    <div class="tb">
+      <div><small>Course</small><b>ENG360</b></div>
+      <div><small>Projects</small><b>3 complete</b></div>
+      <div><small>Term</small><b>Fall 2026</b></div>
+    </div>
+  </div>
+  <figure class="frame" style="margin:0">
+    <img src="media/p11.jpg" alt="The finished cutter robot with its pen and knife tool head over the print bed">
+    <figcaption class="cap">Project 1: Cutter Robot, final build</figcaption>
+  </figure>
+</div></header>
+
+<section class="band" id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="cards">
+    <a class="card" href="#cutter-robot">
+      <img src="media/p10.jpg" alt="">
+      <div><span class="pill">Complete</span><h3>Cutter Robot</h3><p>A two-axis gantry machine that draws designs with a pen and cuts them out with a knife. It's built from aluminium extrusion, 3D-printed parts and stepper motors.</p></div>
+    </a>
+    <a class="card" href="#project-2">
+      <img src="media/c2-assembly.jpg" alt="" style="object-fit:contain;background:#fff">
+      <div><span class="pill">Complete</span><h3>Motor-Controlled Cart</h3><p>A cart that carries a loose standing bar 10 ft and back as fast as possible without tipping it, sized with a free-body diagram and wheel-speed math, and designed in CAD.</p></div>
+    </a>
+    <a class="card" href="#project-3">
+      <img src="media/c3-onshape-revised-poster.jpg" alt="" style="object-fit:contain;background:#fff">
+      <div><span class="pill">Complete</span><h3>Shipping Container Door Linkage</h3><p>A four-bar linkage that swings a container door from the end of the box onto the roof without hitting the box, in three versions: Math Illustrations, my original Onshape model, and a revised Onshape model.</p></div>
+    </a>
+  </div>
+</div></section>
+
+<section class="proj band" id="cutter-robot"><div class="wrap">
+  <div class="phead">
+    <div>
+      <span class="pill">Project 1</span>
+      <h2 style="margin-top:10px">Cutter Robot</h2>
+      <p style="margin-top:14px">Our team designed and built a desktop gantry robot that moves a tool head over a flat bed. The head holds a <b>pen</b> to draw a design and a <b>knife</b> to cut it out. We modeled every part in Onshape, cut the frame in the shop, 3D-printed the custom parts, then assembled, wired and tuned the machine until it drew clean, detailed images.</p>
+    </div>
+    <div class="facts">
+      <div><small>Team</small><b>Abdias Fuentes, Sam Smith, Teodoro Leite, Jackson Zou</b></div>
+      <div><small>CAD</small><b>Onshape</b></div>
+      <div><small>Motion</small><b>2 axes, belt-driven</b></div>
+      <div><small>Tools</small><b>Pen + knife holder</b></div>
+    </div>
+  </div>
+
+  <div class="vids">
+    <figure><video src="media/v1472.mp4" poster="media/v1472-poster.jpg" controls playsinline preload="metadata"></video><figcaption>The robot tracing a gear outline with the pen.</figcaption></figure>
+    <figure><video src="media/v1473.mp4" poster="media/v1473-poster.jpg" controls playsinline preload="metadata"></video><figcaption>Both axes moving together: the bed slides while the head travels along the gantry.</figcaption></figure>
+    <figure><video src="media/v1474.mp4" poster="media/v1474-poster.jpg" controls playsinline preload="metadata"></video><figcaption>A close-up of the tool head drawing the circles of a gear pair.</figcaption></figure>
+  </div>
+
+  <div class="sub"><h2>How it works</h2></div>
+  <div class="two">
+    <ul class="how">
+      <li><b>Frame.</b> 2020 aluminium extrusion, cut to length on the shop's cold saw and bolted onto an MDF base board.</li>
+      <li><b>Y axis.</b> The bed rides on extrusion rails and is pulled back and forth by a stepper motor through a timing belt and an idler pulley.</li>
+      <li><b>X axis.</b> A raised gantry carries the tool head side to side, driven by a second stepper motor and belt.</li>
+      <li><b>Tool head.</b> A 3D-printed holder carries the pen and the knife side by side, with its own motor mount for raising and lowering the tool.</li>
+      <li><b>Electronics.</b> The stepper motors are wired to a microcontroller board with stepper drivers, which runs the drawing paths.</li>
+    </ul>
+    <div>
+      <h3 style="margin-bottom:14px">Design timeline in Onshape</h3>
+      <ol class="tl">
+        <li><time>Sep 24</time>2020 square extrusion profile</li>
+        <li><time>Sep 28</time>Y idler pulley, Y-direction assembly and 2020 extrusion</li>
+        <li><time>Oct 1</time>Platform, belt, and the pen + knife holder</li>
+        <li><time>Oct 6</time>End caps</li>
+        <li><time>Oct 7</time>M3 threaded inserts</li>
+        <li><time>Oct 9</time>Revised 2020 platform and pen motor mount</li>
+      </ol>
+      <p style="font-size:14px;color:var(--soft);margin-top:6px">Dates are when each part was last edited in our Onshape document.</p>
+    </div>
+  </div>
+
+  <div class="sub"><h2>Build process</h2><p>Click any photo to see it full size.</p></div>
+  <div class="steps" id="steps"></div>
+
+  <div class="sub"><h2>Parts and materials</h2></div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Part</th><th>Made how</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>2020 aluminium extrusion</td><td>Cut on the cold saw</td><td>The base frame, the bed rails and the gantry uprights and beams</td></tr>
+      <tr><td>Platform / bed</td><td>3D-printed (Onshape: 2020_platform)</td><td>The flat surface the paper sits on, which slides along Y</td></tr>
+      <tr><td>Pen + knife holder</td><td>3D-printed</td><td>Holds both tools on the moving head</td></tr>
+      <tr><td>Pen motor mount</td><td>3D-printed</td><td>Holds the motor that moves the tool up and down</td></tr>
+      <tr><td>Y idler pulley mount</td><td>3D-printed</td><td>Holds the free pulley at the far end of the Y belt</td></tr>
+      <tr><td>End caps and feet</td><td>3D-printed</td><td>Join the extrusions and hold the uprights square to the base</td></tr>
+      <tr><td>Timing belts and pulleys</td><td>Purchased</td><td>Turn the motors' rotation into straight-line motion</td></tr>
+      <tr><td>Stepper motors</td><td>Purchased</td><td>Drive the X axis, the Y axis and the tool</td></tr>
+      <tr><td>M3 threaded inserts and screws</td><td>Purchased</td><td>Strong, reusable screw threads in the printed parts</td></tr>
+      <tr><td>MDF base board</td><td>MDF sheet</td><td>A stiff, flat foundation for the whole machine</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="sub"><h2>Results and what we learned</h2></div>
+  <div class="two">
+    <div>
+      <p>Our early test drawings only had the outline and a few widely spaced fill lines. As we tuned the machine, the fill lines got tighter, straighter and more even, and the drawings went from simple gears to detailed cartoon portraits with fine shading.</p>
+      <p>Main takeaways:</p>
+      <ul class="how">
+        <li><b>Belt tension matters.</b> A loose belt shows up right away as wobbly lines and gaps in the shading.</li>
+        <li><b>Design for assembly.</b> Threaded inserts and end caps let us take the machine apart and adjust it over and over without stripping the plastic.</li>
+        <li><b>Iterate in CAD first.</b> Revising the platform and motor mount in Onshape before reprinting saved print time and material.</li>
+        <li><b>Test, measure, repeat.</b> Each round of test drawings showed us the next thing to fix.</li>
+      </ul>
+    </div>
+    <div class="shots" id="results"></div>
+  </div>
+</div></section>
+
+<section class="band" id="project-2"><div class="wrap">
+  <div class="phead">
+    <div>
+      <span class="pill">Project 2</span>
+      <h2 style="margin-top:10px">Motor-Controlled Cart</h2>
+      <p style="margin-top:14px">For our second project we designed a motor-driven cart with one job: carry a <b>12 in bar standing loose on top</b> 10 ft down a track and back, as fast as possible, without the bar tipping over. We used a free-body diagram of the bar to find the fastest safe acceleration, then sized the wheels so the motor can reach the top speed. The cart has two 5.90 in spoked wheels on a shared axle, a gear-side carriage bracket, and a base plate that mounts an <b>Arduino Uno</b> controller. We modeled it in Onshape, made an engineering drawing of the plate, and built a motion animation of the run.</p>
+    </div>
+    <div class="facts">
+      <div><small>CAD</small><b>Onshape + SolidWorks</b></div>
+      <div><small>Controller</small><b>Arduino Uno</b></div>
+      <div><small>Goal</small><b>10 ft and back without tipping the bar</b></div>
+      <div><small>Result</small><b>6.49 s round trip at a<sub>max</sub> = 3.79 ft/s²</b></div>
+    </div>
+  </div>
+
+  <figure style="margin:0">
+    <video src="media/c2-animation.mp4" poster="media/c2-animation-poster.jpg" controls playsinline loop muted preload="metadata" style="width:100%;border-radius:8px;border:1px solid var(--line);background:#fff"></video>
+    <figcaption>Motion animation: the cart carrying the upright bar 10 ft down the track and back.</figcaption>
+  </figure>
+  <a class="dl" href="media/FINALCART.zip" download>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span><b>Download the CAD files (FINALCART.zip, 2.1 MB)</b><small>SolidWorks assembly (CART.SLDASM), the parts (wheel, plate, bar, road) and the animation video</small></span>
+  </a>
+
+  <div class="sub"><h2>The CAD</h2><p>Screenshots from our Onshape document. Click any image to see it full size.</p></div>
+  <div class="steps" id="steps2"></div>
+
+  <div class="sub" id="cart-math"><h2>The math: how fast can the cart go without tipping the bar?</h2>
+    <p>The challenge: drive the cart <b>10 ft and back</b> as fast as possible while a <b>12 in tall, 1 in square bar</b> stands free on it, without knocking the bar over.</p></div>
+
+  <div class="inputs">
+    <div><small>Bar height, h</small><b>12 in (1 ft)</b></div>
+    <div><small>Bar width, w</small><b>1 in</b></div>
+    <div><small>Bar diagonal, w<sub>diag</sub></small><b>√2 × 1 in = 1.41 in</b></div>
+    <div><small>Travel each way, d</small><b>120 in (10 ft)</b></div>
+    <div><small>Max motor speed</small><b>240 RPM = 25.13 rad/s</b></div>
+    <div><small>Gravity, g</small><b>32.2 ft/s²</b></div>
+  </div>
+
+  <div class="mathblock">
+    <figure class="diag"><svg role="img" aria-label="Free-body diagram of the bar on the accelerating cart" viewBox="0 0 440 425" xmlns="http://www.w3.org/2000/svg" font-family="Barlow, sans-serif" font-size="16">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker></defs>
+<line x1="30" y1="330" x2="410" y2="330" stroke="#888" stroke-width="2"/>
+<text x="406" y="322" text-anchor="end" fill="#666" font-size="14">cart deck</text>
+<rect x="170" y="70" width="60" height="260" fill="#e6e6e6" stroke="#16181a" stroke-width="2"/>
+<circle cx="200" cy="200" r="7" fill="#fff" stroke="#16181a" stroke-width="2"/><path d="M200 193v14M193 200h14" stroke="#16181a" stroke-width="1.5"/>
+<text x="210" y="190" fill="#16181a" font-size="14">G</text>
+<line x1="170" y1="62" x2="170" y2="30" stroke="#55595e" stroke-dasharray="4 3"/>
+<line x1="200" y1="190" x2="200" y2="30" stroke="#55595e" stroke-dasharray="4 3"/>
+<line x1="172" y1="40" x2="198" y2="40" stroke="#55595e" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="208" y="45" fill="#16181a">w<tspan font-size="11" dy="4">diag</tspan><tspan dy="-4"> / 2</tspan></text>
+<line x1="236" y1="200" x2="276" y2="200" stroke="#55595e" stroke-dasharray="4 3"/>
+<line x1="266" y1="202" x2="266" y2="328" stroke="#55595e" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="274" y="270" fill="#16181a">h / 2</text>
+<line x1="200" y1="207" x2="200" y2="292" stroke="#2638a8" stroke-width="3" marker-end="url(#ah)"/>
+<text x="238" y="300" fill="#2638a8" font-weight="600">mg</text>
+<line x1="193" y1="200" x2="92" y2="200" stroke="#e3241b" stroke-width="3" marker-end="url(#ah)"/>
+<text x="40" y="188" fill="#e3241b" font-weight="600">m·a (inertial)</text>
+<line x1="170" y1="404" x2="170" y2="336" stroke="#16181a" stroke-width="3" marker-end="url(#ah)"/>
+<text x="160" y="400" text-anchor="end" fill="#16181a" font-weight="600">N</text>
+<line x1="104" y1="346" x2="163" y2="346" stroke="#16181a" stroke-width="3" marker-end="url(#ah)"/>
+<text x="104" y="368" fill="#16181a" font-weight="600">f</text>
+<circle cx="170" cy="330" r="5" fill="#e3241b"/>
+<text x="182" y="374" fill="#e3241b" font-size="14">O (tipping corner)</text>
+<line x1="300" y1="412" x2="380" y2="412" stroke="#16181a" stroke-width="3" marker-end="url(#ah)"/>
+<text x="340" y="402" text-anchor="middle" fill="#16181a" font-size="14">cart accelerates, a</text>
+</svg>
+<figcaption>Free-body diagram of the bar while the cart speeds up. In the cart's frame, the acceleration acts like a backward force m·a at the bar's center of mass G.</figcaption></figure>
+    <div>
+      <h3><em>1</em> Free-body diagram: when does the bar tip?</h3>
+      <p>Forces on the bar as the cart accelerates forward:</p>
+      <ul class="how">
+        <li><b>Weight mg</b> acts down through G, at mid-height h/2.</li>
+        <li><b>Inertial force m·a</b> acts backward through G (the "push" you feel in a car that speeds up).</li>
+        <li><b>Normal force N and friction f</b> act at the base. Right at the tipping point, both shift to the back corner O.</li>
+      </ul>
+      <p>The bar starts to tip when the moment of m·a about O beats the moment of the weight. We use the bar's <b>diagonal</b> as the base width, because the square bar pivots about a corner. Taking moments about O at the tipping point:</p>
+      <div class="eq"><div>ΣM<sub>O</sub> = 0:  m·a·(h/2) = m·g·(w<sub>diag</sub>/2)</div><div>a<sub>max</sub> = g · w<sub>diag</sub> / h</div><div>a<sub>max</sub> = 32.2 × 0.1179 ft / 1 ft = <b>3.79 ft/s²</b></div></div>
+      <p class="note">The mass cancels, so the limit depends only on the bar's shape. If the cart accelerates harder than 3.79 ft/s² (about 0.12 g), the bar tips over. With the flat 1 in side instead of the diagonal, the limit would drop to 2.68 ft/s².</p>
+    </div>
+  </div>
+
+  <div class="mathblock">
+    <figure class="diag"><svg role="img" aria-label="Speed versus time for one 10 ft trip" viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg" font-family="Barlow, sans-serif" font-size="15">
+<g stroke="#e3e1da"><line x1="60" y1="180" x2="460" y2="180"/><line x1="60" y1="130" x2="460" y2="130"/><line x1="60" y1="80" x2="460" y2="80"/></g>
+<path d="M60 230L238.6 76L417.1 230Z" fill="rgba(38,56,168,.12)" stroke="#2638a8" stroke-width="3" stroke-linejoin="round"/>
+<line x1="238.6" y1="76" x2="238.6" y2="230" stroke="#2638a8" stroke-dasharray="4 3"/>
+<line x1="60" y1="230" x2="465" y2="230" stroke="#16181a" stroke-width="1.5"/>
+<line x1="60" y1="230" x2="60" y2="40" stroke="#16181a" stroke-width="1.5"/>
+<g fill="#55595e" font-size="13" text-anchor="middle"><text x="60" y="248">0</text><text x="170" y="248">1</text><text x="280" y="248">2</text><text x="390" y="248">3</text></g>
+<g fill="#55595e" font-size="13" text-anchor="end"><text x="52" y="234">0</text><text x="52" y="184">2</text><text x="52" y="134">4</text><text x="52" y="84">6</text></g>
+<text x="462" y="270" text-anchor="end" fill="#16181a">time (s)</text>
+<text x="20" y="135" text-anchor="middle" fill="#16181a" transform="rotate(-90 20 135)">speed (ft/s)</text>
+<text x="248" y="64" fill="#2638a8" font-weight="600">V<tspan font-size="11" dy="4">max</tspan><tspan dy="-4"> = 6.16 ft/s at 1.62 s</tspan></text>
+<text x="70" y="104" fill="#16181a" font-size="14">speed up at a<tspan font-size="10" dy="4">max</tspan></text>
+<text x="458" y="104" text-anchor="end" fill="#16181a" font-size="14">slow down at a<tspan font-size="10" dy="4">max</tspan></text>
+<text x="150" y="208" text-anchor="middle" fill="#2638a8" font-size="14">area = 10 ft</text>
+<text x="419" y="248" text-anchor="middle" fill="#2638a8" font-size="13" font-weight="600">3.25</text>
+</svg>
+<figcaption>Fastest safe speed profile for one 10 ft trip: full a<sub>max</sub> up, then full a<sub>max</sub> down. The area under the line is the distance.</figcaption></figure>
+    <div>
+      <h3><em>2</em> Fastest trip without tipping</h3>
+      <p>The quickest way to cover 10 ft without ever going over a<sub>max</sub> is to speed up at a<sub>max</sub> for the first half (5 ft) and slow down at a<sub>max</sub> for the second half.</p>
+      <div class="eq"><div>d/2 = ½ · a<sub>max</sub> · (t/2)²</div><div>t = 2√(d / a<sub>max</sub>) = 2√(10 / 3.79) = <b>3.25 s</b> one way</div><div>t<sub>total</sub> = 2t = <b>6.49 s</b> there and back</div><div>V<sub>max</sub> = a<sub>max</sub> · t/2 = √(a<sub>max</sub> · d) = <b>6.16 ft/s</b></div></div>
+    </div>
+  </div>
+
+  <div class="mathblock">
+    <div class="wheelfig" aria-hidden="true">
+      <svg viewBox="0 0 300 210" xmlns="http://www.w3.org/2000/svg" font-family="Barlow, sans-serif" font-size="15">
+        <defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker></defs>
+        <line x1="10" y1="190" x2="290" y2="190" stroke="#888" stroke-width="2"/>
+        <circle cx="130" cy="110" r="80" fill="#eef1fb" stroke="#2638a8" stroke-width="4"/>
+        <circle cx="130" cy="110" r="6" fill="#2638a8"/>
+        <line x1="130" y1="110" x2="130" y2="186" stroke="#16181a" stroke-width="2" marker-end="url(#ah3)"/>
+        <text x="138" y="158" fill="#16181a">R</text>
+        <path d="M80 48 A80 80 0 0 1 180 48" fill="none" stroke="#e3241b" stroke-width="3" marker-end="url(#ah3)" transform="translate(0,-12)"/>
+        <text x="200" y="40" fill="#e3241b" font-weight="600">ω</text>
+        <line x1="222" y1="110" x2="285" y2="110" stroke="#16181a" stroke-width="3" marker-end="url(#ah3)"/>
+        <text x="252" y="88" text-anchor="middle" fill="#16181a" font-weight="600">v = ωR</text>
+      </svg>
+    </div>
+    <div>
+      <h3><em>3</em> Wheel diameter</h3>
+      <p>A wheel rolling without slipping moves forward at v = ω·R. The motor tops out at 240 RPM (25.13 rad/s), so the wheel has to be big enough to reach V<sub>max</sub> at that speed:</p>
+      <div class="eq"><div>R<sub>min</sub> = V<sub>max</sub> / ω<sub>motor</sub> = 6.16 / 25.13 = 0.245 ft = <b>2.94 in</b></div><div>D<sub>min</sub> = 2R<sub>min</sub> = <b>5.88 in</b>  →  we chose <b>D = 5.90 in</b> (R = 2.95 in)</div></div>
+      <p>Checking the chosen wheel at top speed:</p>
+      <div class="eq"><div>ω = V<sub>max</sub> / R = 6.16 / 0.2458 = <b>25.06 rad/s</b> (1,436°/s ≈ 239 RPM)</div></div>
+      <p class="note">That's just under the motor's 240 RPM limit, so the motor can reach the speed the trip needs. With a smaller wheel, the motor would have to spin faster than it can.</p>
+    </div>
+  </div>
+
+  <div class="mathblock one">
+    <div>
+      <h3><em>4</em> Motor rotations for one trip</h3>
+      <div class="eq"><div>Rotations = d / (π·D) = 10 / (π × 0.4917) = <b>6.47 rev</b></div><div>6.47 × 360° = <b>2,331°</b>  →  2,331° ÷ 1.5° per step = <b>1,554 steps</b></div></div>
+      <p class="note">This is the number we command the motor to turn so the cart stops right at 10 ft.</p>
+    </div>
+  </div>
+
+  <div class="scroll" style="margin-top:28px"><table class="stack res">
+    <thead><tr><th>Result</th><th>Value</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>a<sub>max</sub></td><td>3.79 ft/s²</td><td>Hardest the cart can speed up or brake before the bar tips</td></tr>
+      <tr><td>t (one way)</td><td>3.25 s</td><td>Fastest 10 ft trip</td></tr>
+      <tr><td>t<sub>total</sub></td><td>6.49 s</td><td>There and back</td></tr>
+      <tr><td>V<sub>max</sub></td><td>6.16 ft/s</td><td>Top speed, reached at the 5 ft mark</td></tr>
+      <tr><td>ω at V<sub>max</sub></td><td>25.06 rad/s (1,436°/s)</td><td>Wheel speed needed, just under the motor's 25.13 rad/s</td></tr>
+      <tr><td>R<sub>min</sub> / D chosen</td><td>2.94 in / 5.90 in</td><td>Smallest wheel radius that works, and the diameter we used</td></tr>
+      <tr><td>Rotations</td><td>6.47 rev (1,554 steps)</td><td>Motor travel for one 10 ft trip</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="sub"><h2>Parts</h2></div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Part</th><th>Qty</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Wheel</td><td>2</td><td>5.90 in spoked wheel, sized from our calculations, with a 4.064 mm bore for the axle</td></tr>
+      <tr><td>Axle</td><td>1</td><td>Shaft joining the two wheels so they turn together</td></tr>
+      <tr><td>Wheel carriage (gear side)</td><td>1</td><td>U-shaped bracket with two bearing blocks that hold the axle and line up the drive gear</td></tr>
+      <tr><td>Base plate</td><td>1</td><td>Flat deck with mounting holes for the controller, documented in an engineering drawing</td></tr>
+      <tr><td>Arduino Uno</td><td>1</td><td>The controller that drives the motor, imported as a CAD model to check the fit and hole layout</td></tr>
+      <tr><td>Bar</td><td>1</td><td>12 in tall, 1 in square bar that stands loose on the cart and must not tip</td></tr>
+      <tr><td>Track</td><td>1</td><td>The 10 ft road the cart drives along in the animation</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="sub"><h2>What this project shows</h2></div>
+  <ul class="how">
+    <li><b>Engineering analysis:</b> a free-body diagram and tipping-moment balance to find a<sub>max</sub>, kinematics for the fastest trip, and wheel sizing from the motor's speed limit.</li>
+    <li><b>Part design:</b> sketch-based features, fillets and chamfers, and a sized axle hole in each part studio.</li>
+    <li><b>Assemblies:</b> revolute mates for the wheels, a cylindrical mate for the axle, fastened and planar mates, and a gear relation for the drive.</li>
+    <li><b>Designing around real hardware:</b> importing the Arduino Uno model to place the plate's mounting holes.</li>
+    <li><b>Communicating a design:</b> an engineering drawing of the plate and a motion animation of the whole cart.</li>
+  </ul>
+</div></section>
+
+<section class="proj band" id="project-3"><div class="wrap">
+  <div class="phead">
+    <div>
+      <span class="pill">Project 3</span>
+      <h2 style="margin-top:10px">Shipping Container Door Linkage</h2>
+      <p style="margin-top:14px">The assignment: design a door for the end of a standard ISO shipping container, and a mechanism that moves it between two positions. <b>Closed</b>, it stands upright over the end. <b>Open</b>, it lies flat on the roof. The door can't pass through the body of the container on the way, the linkage has to be anchored to the container's side, and the deliverable is a video of the motion with my name and BUID in the bottom-right corner.</p>
+      <p>I solved it with a <b>four-bar linkage</b> and went through three versions: a Math Illustrations model, my original Onshape model, and a revised Onshape model. This page explains each one and what changed.</p>
+    </div>
+    <div class="facts">
+      <div><small>Mechanism</small><b>Four-bar linkage</b></div>
+      <div><small>Tools</small><b>Math Illustrations, Onshape</b></div>
+      <div><small>Versions</small><b>3</b></div>
+      <div><small>Original due date</small><b>Nov 6</b></div>
+    </div>
+  </div>
+
+  <div class="mathblock">
+    <figure class="diag"><svg viewBox="0 0 520 250" xmlns="http://www.w3.org/2000/svg" font-family="Barlow, sans-serif" font-size="15" role="img" aria-label="The two door positions: closed over the container's end, and open lying flat on top">
+  <defs><marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker></defs>
+  <rect x="70" y="80" width="420" height="140" fill="#b4504a" stroke="#16181a" stroke-width="2"/>
+  <text x="478" y="206" text-anchor="end" fill="#fff" font-size="14">container side (linkage anchored here)</text>
+  <rect x="54" y="80" width="16" height="140" fill="#4a78c2" stroke="#16181a" stroke-width="1.5"/>
+  <text x="44" y="230" text-anchor="end" fill="#16181a" font-weight="600">A</text>
+  <text x="44" y="86" text-anchor="end" fill="#16181a" font-weight="600">B</text>
+  <text x="20" y="160" text-anchor="middle" fill="#16181a" font-size="13" transform="rotate(-90 20 160)">closed</text>
+  <rect x="190" y="64" width="140" height="16" fill="#4a78c2" stroke="#16181a" stroke-width="1.5"/>
+  <text x="190" y="56" text-anchor="middle" fill="#16181a" font-weight="600">A</text>
+  <text x="330" y="56" text-anchor="middle" fill="#16181a" font-weight="600">B</text>
+  <text x="260" y="56" text-anchor="middle" fill="#16181a" font-size="13">open</text>
+  <path d="M62 62 Q90 18 170 40" fill="none" stroke="#16181a" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah4)"/>
+</svg><figcaption>The two positions the door has to move between. Pins A and B on the door swap from bottom/top to left/right.</figcaption></figure>
+    <div>
+      <h3>How the linkage works</h3>
+      <ul class="how">
+        <li><b>Ground link:</b> the container's side, with two fixed pivots, <b>H</b> and <b>I</b>.</li>
+        <li><b>Link a</b> joins pivot H to pin <b>A</b> on the door, and <b>link b</b> joins pivot I to pin <b>B</b>.</li>
+        <li><b>Coupler:</b> the door itself. Turning link a about H drags the door along one fixed path, from upright at the end of the box to flat on the roof.</li>
+      </ul>
+      <p>The design problem is picking the two pivot locations, the two pin locations and the two link lengths so the door hits both target positions and never cuts into the box in between. Pivot positions below are measured from the door end of the box and from the bottom edge, in model units.</p>
+    </div>
+  </div>
+
+  <div class="mathblock">
+    <div class="shots cad" id="mishot"></div>
+    <div>
+      <h3><em>1</em> Math Illustrations model</h3>
+      <p>I laid out the geometry with variables in Math Illustrations to solve for link lengths and pivot positions that reach both door positions:</p>
+      <div class="eq"><div>a = 7.5773,&nbsp;&nbsp;b = 8.1530,&nbsp;&nbsp;door length c = 10.1403</div><div>H = (e, f) = (4.6897, 6.7326),&nbsp;&nbsp;I = (d, g) = (7.6119, ≈7.70)</div></div>
+      <p>The door is the full 10.14 length of the end. Pins A and B sit on its inner face 4 apart, with A about 0.78 from the bottom end. When open, the door lies flat on the roof with pin A about 11.5 from the corner.</p>
+      <p class="note"><b>The hidden problem:</b> Math Illustrations only draws the shapes. It doesn't check whether they overlap. When this linkage is run through its motion, the door's inner corner cuts about <b>0.8 into the box</b> about halfway open (door at roughly 73°), then lands flat on top.</p>
+    </div>
+  </div>
+
+  <div class="mathblock">
+    <figure class="diag" style="margin:0"><video src="media/c3-onshape-original.mp4" poster="media/c3-onshape-original-poster.jpg" controls playsinline loop muted preload="metadata" style="width:100%;border-radius:8px;border:1px solid var(--line);background:#fff"></video><figcaption>Original Onshape model (Nov 6): the short door swinging from the end of the box to the roof.</figcaption></figure>
+    <div>
+      <h3><em>2</em> Original Onshape model</h3>
+      <p>I built the Math Illustrations linkage in Onshape with rounded numbers: a = 7.58, b = 8.187, H = (4.69, 6.73), I = (7.6353, 7.73). I animated it by driving the <b>"Revolute H – link a to box"</b> mate from −141.8° to 63.3°.</p>
+      <p>In this version the door is only <b>4 long</b>, with pin A at its bottom end and B 4 above it, so it covers just part of the end of the box. The short door swings clear of the box the whole way.</p>
+      <p class="note"><b>Limits:</b> the door doesn't cover the whole end, and because the numbers were rounded slightly differently from Math Illustrations, the door never lands perfectly flat on top.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <h3>Why the original pivots stopped working</h3>
+    <p>The original pivot points work when the door is small. When I made the door the real size of the box end (10.14 instead of 4), its extra length sticks out past the pins. As the door swings open, that far end sweeps across the corner of the box and dips about 0.8 into it around halfway through the swing. A short door clears, a full-length door hits. The Math Illustrations model has the same problem; it just doesn't show it. That's why the pivots, the pins and the link lengths all had to change.</p>
+  </div>
+
+  <div class="mathblock">
+    <figure class="diag" style="margin:0"><video src="media/c3-onshape-revised.mp4" poster="media/c3-onshape-revised-poster.jpg" controls playsinline loop muted preload="metadata" style="width:100%;border-radius:8px;border:1px solid var(--line);background:#fff"></video><figcaption>Revised Onshape model: the full-size door swinging clear of the box and landing flat on the roof.</figcaption></figure>
+    <div>
+      <h3><em>3</em> Revised Onshape model</h3>
+      <p>To keep a door that covers the whole end <i>and</i> stays out of the box, I moved all four pins and shortened both links:</p>
+      <div class="eq"><div>a = 5.5922,&nbsp;&nbsp;b = 6.0612,&nbsp;&nbsp;door length = 10.14</div><div>H = (0.598, 5.59),&nbsp;&nbsp;I = (4.229, 9.675)</div></div>
+      <p>The pins are now spread almost the full length of the door: A is 0.24 from the bottom end (in the middle of the door's thickness) and B is 9.84 from the bottom end (0.2 from the outer face), about <b>9.7 apart</b> instead of 4. With the pins near both ends, no part of the door hangs far past them, so nothing sweeps into the box.</p>
+      <p class="note"><b>Result:</b> the full-size door never collides with the box, and it lands flat on the roof with its end lined up with the box corner.</p>
+    </div>
+  </div>
+
+  <div class="sub"><h2>Side-by-side comparison</h2><p>Box positions use the same reference edges in all three: distance from the door end of the box / distance from the bottom edge.</p></div>
+  <div class="scroll"><table class="stack cmp">
+    <thead><tr><th></th><th>Math Illustrations</th><th>Original Onshape</th><th>Revised Onshape</th></tr></thead>
+    <tbody>
+      <tr><td>Door size</td><td>10.14 long (covers whole end)</td><td>4 long (covers part of end)</td><td>10.14 long (covers whole end)</td></tr>
+      <tr><td>Link a</td><td>7.5773</td><td>7.58</td><td>5.5922</td></tr>
+      <tr><td>Link b</td><td>8.1530</td><td>8.187</td><td>6.0612</td></tr>
+      <tr><td>Pivot H on box</td><td>4.6897 / 6.7326</td><td>4.69 / 6.73</td><td>0.598 / 5.59</td></tr>
+      <tr><td>Pivot I on box</td><td>7.6119 / ≈7.70</td><td>7.6353 / 7.73</td><td>4.229 / 9.675</td></tr>
+      <tr><td>Door pin A</td><td>Inner face, 0.78 from bottom end</td><td>Inner face, at bottom end</td><td>0.24 from bottom end, middle of thickness</td></tr>
+      <tr><td>Door pin B</td><td>Inner face, 4 above A</td><td>Inner face, 4 above A</td><td>9.84 from bottom end, 0.2 from outer face</td></tr>
+      <tr><td>A to B</td><td>4</td><td>4</td><td>≈9.7</td></tr>
+      <tr><td>Open position</td><td>Flat on top, pin A ≈11.5 from corner</td><td>Almost flat (rounded numbers don't land it exactly)</td><td>Flat on top, door end lined up with box corner</td></tr>
+      <tr><td>Passes through box?</td><td class="bad">Yes, ≈0.8 dip about halfway open</td><td class="good">No (door only 4 long)</td><td class="good">No</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="sub"><h2>What I took from it</h2></div>
+  <ul class="how">
+    <li><b>Check the whole motion, not just the end positions.</b> All three versions reach the open and closed positions. Only running the motion showed that the full-size door cuts into the box partway through.</li>
+    <li><b>A drawing tool isn't a collision check.</b> Math Illustrations solved the geometry but couldn't show the overlap. Animating in Onshape could.</li>
+    <li><b>Changing one part changes the whole linkage.</b> Making the door full size meant redesigning the pivots, the pins and both link lengths, not just stretching the door.</li>
+    <li><b>Rounding matters.</b> Small differences between the Math Illustrations and Onshape numbers were enough to stop the door landing perfectly flat.</li>
+  </ul>
+</div></section>
+
+<section class="about band" id="about"><div class="wrap">
+  <div><h2>About me</h2></div>
+  <div>
+    <p>I'm Abdias Fuentes, an engineering student at Boston University. In ENG360 I design parts in CAD, build them in the shop, and test them as working machines.</p>
+    <p>I like projects where the design meets real hardware: cutting metal, printing parts, wiring motors and tuning everything until it works the way it was drawn.</p>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© 2026 Abdias Fuentes · ENG360 portfolio, Boston University</div></footer>
+
+<dialog id="lb"><button class="dx" aria-label="Close">×</button><button class="dn p" aria-label="Previous photo">‹</button><button class="dn n" aria-label="Next photo">›</button><img alt=""><p></p></dialog>
+
+<script>
+{
+const steps=[
+ {t:"Cutting the frame",d:"We cut the 2020 aluminium extrusion to length on the shop's cold saw, with coolant on and the blade speed set for aluminium.",p:[["p1","Cutting a length of 2020 extrusion on the cold saw"],["p2","Cutting the next extrusion piece to length"]]},
+ {t:"First gantry",d:"The first assembly: two uprights on the MDF base, with the X-axis beam, the printed end plates, the motor mount and the first tool carriage.",p:[["p3","First gantry assembled on the MDF base"],["p4","Another angle of the first gantry with the belt ready to install"]]},
+ {t:"Y axis and bed",d:"Next came the rectangular extrusion frame for the Y axis, the printed bed on top, the stepper motor and the belt and idler pulley underneath.",p:[["p5","The Y-axis frame with the printed bed, motor and belt"]]},
+ {t:"Full assembly and first drawings",d:"With the gantry mounted over the bed and both motors wired, the robot made its first test drawings.",p:[["p6","The complete machine with the gantry over the bed"],["p7","The machine wired up next to an early test drawing"],["p8","Side view showing both stepper motors"]]},
+ {t:"Final tool head",d:"The final version has a new grey bed and the dual pen + knife head, and it's wired to the controller board for full runs.",p:[["p10","The final build with a grey bed and the new tool head"],["p11","Close-up of the pen + knife holder over the bed"]]}
+];
+const results=[["p12","Gear test drawings, from early sparse lines to dense, even shading"],["p9","Gear and character drawings from later runs"],["p13","The full set of our test drawings"]];
+const all=[];
+const shot=([f,a])=>{all.push([f,a]);return `<button data-i="${all.length-1}" aria-label="Open photo: ${a}"><img src="media/${f}.jpg" alt="${a}" ></button>`};
+document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="step"><div><h3><em>${i+1}</em>${s.t}</h3><p>${s.d}</p></div><div class="shots">${s.p.map(shot).join('')}</div></div>`).join('');
+document.getElementById('results').innerHTML=results.map(shot).join('');
+const cad=[
+ {t:"Full assembly",d:"The base plate, the two wheels, the axle and the gear-side carriage mated together. The wheels spin on revolute mates, and a gear relation links the drive.",p:[["c2-assembly","Carriage assembly in Onshape: base plate, two spoked wheels, axle and carriage"]]},
+ {t:"Wheel",d:"A spoked wheel with a raised hub. The spokes keep it light, and the 4.064 mm bore through the hub fits the axle.",p:[["c2-wheel","Spoked wheel part in Onshape"]]},
+ {t:"Wheel carriage (gear side)",d:"A U-shaped bracket with a bearing block at each end. It holds the axle under the plate and lines up the drive gear.",p:[["c2-carriage","Wheel carriage bracket part in Onshape"]]}
+];
+document.getElementById('mishot').innerHTML=shot(['c3-mi-model','Math Illustrations model: the closed door at the end, the open door on top, and links a and b from pivots H and I']);
+document.getElementById('steps2').innerHTML=cad.map((s,i)=>`<div class="step"><div><h3><em>${i+1}</em>${s.t}</h3><p>${s.d}</p></div><div class="shots cad">${s.p.map(shot).join('')}</div></div>`).join('');
+const lb=document.getElementById('lb'),im=lb.querySelector('img'),cp=lb.querySelector('p');let cur=0;
+const show=i=>{cur=(i+all.length)%all.length;im.src=`media/${all[cur][0]}.jpg`;im.alt=all[cur][1];cp.textContent=all[cur][1]};
+document.addEventListener('click',e=>{const b=e.target.closest('.shots button');if(b){show(+b.dataset.i);lb.showModal()}});
+lb.querySelector('.dx').onclick=()=>lb.close();
+lb.querySelector('.p').onclick=()=>show(cur-1);
+lb.querySelector('.n').onclick=()=>show(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+}
+</script>
+</body>
+</html>
