@@ -102,6 +102,8 @@ ul.how{padding-left:1.1em;margin:0}ul.how li{margin-bottom:8px}ul.how li::marker
 .callout h3{margin-bottom:10px}.callout p{margin:0;max-width:80ch}
 .cmp{min-width:720px}.cmp td:first-child{white-space:nowrap}.cmp td.bad{color:var(--redink);font-weight:600}.cmp td.good{font-weight:600}
 @media(max-width:600px){.cmp{min-width:0}}
+pre.code{background:#0f1b2d;color:#e6ecf4;border-radius:8px;padding:14px 16px;margin:12px 0 0;font:14.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}
+pre.code .c{color:#8fa3bb}
 .shots.cad{grid-template-columns:minmax(0,1fr);max-width:620px}
 .shots.cad img{aspect-ratio:auto;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:6px;max-height:420px}
 
@@ -133,6 +135,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <nav><div class="wrap">
   <a class="me" href="#top"><i></i>Abdias Fuentes</a>
   <a class="l" href="#projects">Projects</a>
+  <a class="l" href="#starter">Starter</a>
   <a class="l" href="#cutter-robot">Cutter Robot</a>
   <a class="l" href="#project-2">Cart</a>
   <a class="l" href="#project-3">Door linkage</a>
@@ -146,7 +149,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <p class="lead">I document the machines I design and build in ENG360 on this page: the CAD, the shop work, the testing and what I learned at each step.</p>
     <div class="tb">
       <div><small>Course</small><b>ENG360</b></div>
-      <div><small>Projects</small><b>3 complete</b></div>
+      <div><small>Projects</small><b>4 complete</b></div>
       <div><small>Term</small><b>Fall 2026</b></div>
     </div>
   </div>
@@ -159,6 +162,10 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <section class="band" id="projects"><div class="wrap">
   <h2>Projects</h2>
   <div class="cards">
+    <a class="card" href="#starter">
+      <img src="media/s6.jpg" alt="">
+      <div><span class="pill">Starter project</span><h3>Linear Stage &amp; G-code Pen Plotter</h3><p>The course intro: a lead-screw linear stage, then two stages and a pen drawing squares from G-code commands typed by hand.</p></div>
+    </a>
     <a class="card" href="#cutter-robot">
       <img src="media/p10.jpg" alt="">
       <div><span class="pill">Complete</span><h3>Cutter Robot</h3><p>A two-axis gantry machine that draws designs with a pen and cuts them out with a knife. It's built from aluminium extrusion, 3D-printed parts and stepper motors.</p></div>
@@ -171,6 +178,83 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
       <img src="media/c3-onshape-revised-poster.jpg" alt="" style="object-fit:contain;background:#fff">
       <div><span class="pill">Complete</span><h3>Shipping Container Door Linkage</h3><p>A four-bar linkage that swings a container door from the end of the box onto the roof without hitting the box, in three versions: Math Illustrations, my original Onshape model, and a revised Onshape model.</p></div>
     </a>
+  </div>
+</div></section>
+
+<section class="proj band" id="starter"><div class="wrap">
+  <div class="phead">
+    <div>
+      <span class="pill">Starter project</span>
+      <h2 style="margin-top:10px">Linear Stage &amp; G&#8209;code Pen Plotter</h2>
+      <p style="margin-top:14px">Our first ENG360 project was an introduction to how machines like 3D printers and plotters move. We built a <b>linear stage</b>: a carriage driven along a lead screw by a stepper motor. Then we combined two stages into an X-Y setup, mounted a pen, and drew squares by typing <b>G-code</b> move commands one at a time.</p>
+      <p>Nothing was automated: every line of every square was a command we sent by hand.</p>
+    </div>
+    <div class="facts">
+      <div><small>Drive</small><b>Stepper motor + lead screw</b></div>
+      <div><small>Control</small><b>Manual G-code commands</b></div>
+      <div><small>Electronics</small><b>Arduino + stepper-driver shield</b></div>
+      <div><small>Result</small><b>Hand-commanded squares</b></div>
+    </div>
+  </div>
+
+  <div class="steps" id="steps0"></div>
+
+  <div class="mathblock">
+    <figure class="diag"><svg viewBox="0 0 560 205" xmlns="http://www.w3.org/2000/svg" font-family="Barlow, sans-serif" font-size="14" role="img" aria-label="Side view of the linear stage: motor, coupling, lead screw, carriage with nut, and end bearing, all on one centerline">
+  <defs><marker id="ah5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker></defs>
+  <rect x="20" y="166" width="520" height="10" fill="#e8e8e8" stroke="#888"/>
+  <rect x="42" y="72" width="66" height="94" rx="4" fill="#2b2f36"/>
+  <rect x="108" y="102" width="12" height="16" fill="#9aa3ad"/>
+  <rect x="120" y="98" width="30" height="24" rx="3" fill="#c9d1da" stroke="#7b8691"/>
+  <line x1="150" y1="110" x2="492" y2="110" stroke="#7b8691" stroke-width="8"/>
+  <g stroke="#55606b" stroke-width="1.5"><line x1="156" y1="105" x2="161" y2="115"/><line x1="165" y1="105" x2="170" y2="115"/><line x1="174" y1="105" x2="179" y2="115"/><line x1="183" y1="105" x2="188" y2="115"/><line x1="192" y1="105" x2="197" y2="115"/><line x1="201" y1="105" x2="206" y2="115"/><line x1="210" y1="105" x2="215" y2="115"/><line x1="219" y1="105" x2="224" y2="115"/><line x1="228" y1="105" x2="233" y2="115"/><line x1="237" y1="105" x2="242" y2="115"/><line x1="246" y1="105" x2="251" y2="115"/><line x1="255" y1="105" x2="260" y2="115"/><line x1="264" y1="105" x2="269" y2="115"/><line x1="273" y1="105" x2="278" y2="115"/><line x1="282" y1="105" x2="287" y2="115"/><line x1="291" y1="105" x2="296" y2="115"/><line x1="300" y1="105" x2="305" y2="115"/><line x1="309" y1="105" x2="314" y2="115"/><line x1="318" y1="105" x2="323" y2="115"/><line x1="327" y1="105" x2="332" y2="115"/><line x1="336" y1="105" x2="341" y2="115"/><line x1="345" y1="105" x2="350" y2="115"/><line x1="354" y1="105" x2="359" y2="115"/><line x1="363" y1="105" x2="368" y2="115"/><line x1="372" y1="105" x2="377" y2="115"/><line x1="381" y1="105" x2="386" y2="115"/><line x1="390" y1="105" x2="395" y2="115"/><line x1="399" y1="105" x2="404" y2="115"/><line x1="408" y1="105" x2="413" y2="115"/><line x1="417" y1="105" x2="422" y2="115"/><line x1="426" y1="105" x2="431" y2="115"/><line x1="435" y1="105" x2="440" y2="115"/><line x1="444" y1="105" x2="449" y2="115"/><line x1="453" y1="105" x2="458" y2="115"/><line x1="462" y1="105" x2="467" y2="115"/><line x1="471" y1="105" x2="476" y2="115"/><line x1="480" y1="105" x2="485" y2="115"/></g>
+  <rect x="270" y="64" width="84" height="102" fill="#ffffff" stroke="#16181a" stroke-width="2"/>
+  <rect x="300" y="98" width="24" height="24" fill="#c99a3a" stroke="#7a5a17"/>
+  <path d="M478 166 L482 128 Q482 92 500 92 Q518 92 518 128 L522 166 Z" fill="#b8bec5" stroke="#6b737b"/>
+  <circle cx="500" cy="110" r="9" fill="#e9ecef" stroke="#6b737b"/>
+  <line x1="12" y1="110" x2="548" y2="110" stroke="#0e9f9a" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <line x1="30" y1="164" x2="30" y2="113" stroke="#16181a" marker-start="url(#ah5)" marker-end="url(#ah5)"/>
+  <text x="25" y="146" text-anchor="end" fill="#16181a" font-weight="600" font-size="17">d₁</text>
+  <line x1="262" y1="164" x2="262" y2="113" stroke="#16181a" marker-start="url(#ah5)" marker-end="url(#ah5)"/>
+  <text x="257" y="146" text-anchor="end" fill="#16181a" font-weight="600" font-size="17">d</text>
+  <line x1="532" y1="164" x2="532" y2="113" stroke="#16181a" marker-start="url(#ah5)" marker-end="url(#ah5)"/>
+  <text x="537" y="146" fill="#16181a" font-weight="600" font-size="17">d₂</text>
+  <text x="150" y="52" text-anchor="middle" fill="#0a7773" font-size="16" font-weight="600">one centerline: d₁ = d = d₂</text><line x1="150" y1="58" x2="150" y2="104" stroke="#0a7773" stroke-width="1.2" marker-end="url(#ah5)"/>
+  <g fill="#4d5b6e" font-size="15" text-anchor="middle"><text x="75" y="196">motor</text><text x="135" y="196">coupling</text><text x="215" y="196">lead screw</text><text x="312" y="196">carriage + nut</text><text x="500" y="196">bearing</text></g>
+</svg><figcaption>Side view of one stage. The motor shaft, the lead-screw nut and the bearing all sit on the same centerline.</figcaption></figure>
+    <div>
+      <h3>How a lead-screw stage works</h3>
+      <ul class="how">
+        <li>The <b>stepper motor</b> turns in small, exact steps, so we always know how far it has rotated.</li>
+        <li>A <b>flexible coupling</b> connects the motor shaft to the <b>lead screw</b> and absorbs small misalignments.</li>
+        <li>The <b>brass nut</b> is fixed inside the carriage, so it can't spin. When the screw turns, the nut, and the whole carriage with it, travels along the screw in a straight line.</li>
+        <li>A <b>pillow-block bearing</b> holds the far end of the screw so it spins freely without wobbling.</li>
+      </ul>
+      <p class="note"><b>Alignment rule from our sketch:</b> if the motor, nut and bearing sit at different heights (d₁ &lt; d or d₂ &gt; d), the screw is forced to bend and the carriage binds. They all have to match, d₁ = d = d₂.</p>
+    </div>
+  </div>
+
+  <div class="mathblock">
+    <div>
+      <h3>Drawing with G-code</h3>
+      <p>G-code is the language CNC machines and 3D printers use: each line tells the machine where to move next. We typed the commands from a laptop one at a time, moving the pen corner to corner to draw a square. A square looks something like this (an example, not our exact file):</p>
+      <pre class="code"><span class="c">G21          ; units in millimetres</span>
+<span class="c">G90          ; absolute coordinates</span>
+G1 X0  Y0  F600
+G1 X40 Y0
+G1 X40 Y40
+G1 X0  Y40
+G1 X0  Y0</pre>
+    </div>
+    <div>
+      <h3>What I took from it</h3>
+      <ul class="how">
+        <li><b>Alignment decides whether it moves at all.</b> Keeping d₁ = d = d₂ was the difference between a smooth stage and one that jams.</li>
+        <li><b>Rotation becomes straight-line motion.</b> The screw and a nut that can't spin turn the motor's steps into precise travel.</li>
+        <li><b>G-code basics:</b> coordinates, absolute moves (G90), linear moves (G1) and feed rate (F).</li>
+        <li><b>Why automation matters.</b> Every move was typed by hand, so the pen sat on the paper between commands, which is why our squares have ink blots at the corners. That set up our next project, the <a href="#cutter-robot">Cutter Robot</a>, which runs whole drawings automatically.</li>
+      </ul>
+    </div>
   </div>
 </div></section>
 
@@ -560,6 +644,12 @@ const steps=[
 const results=[["p12","Gear test drawings, from early sparse lines to dense, even shading"],["p9","Gear and character drawings from later runs"],["p13","The full set of our test drawings"]];
 const all=[];
 const shot=([f,a])=>{all.push([f,a]);return `<button data-i="${all.length-1}" aria-label="Open photo: ${a}"><img src="media/${f}.jpg" alt="${a}" ></button>`};
+const starter=[
+ {wide:1,t:"Planning on the whiteboard",d:"We sketched the stage first: motor, coupling, lead screw, carriage and end bearing, plus side views to work out the heights. The rule we wrote down: the motor shaft (d₁), the lead-screw nut (d) and the bearing (d₂) must sit at the same height, d₁ = d = d₂, so the screw runs straight. The carriage was sized at about 2.5 in.",p:[["s1","Whiteboard sketch of the linear stage with the alignment rule d1 = d = d2"]]},
+ {t:"Building one linear stage",d:"A stepper motor turns the lead screw through a flexible coupling. A brass nut fixed in a white carriage box rides along the screw, and a pillow-block bearing holds the far end. It's all mounted on a white base strip and wired to an Arduino with a stepper-driver shield.",p:[["s2","One complete linear stage wired to the Arduino and driver shield"],["s3","Stepper motor and flexible coupling on the lead screw"],["s4","Carriage with the brass lead-screw nut"],["s5","Pillow-block bearing holding the far end of the screw"]]},
+ {t:"Two stages and a pen",d:"We put a second stage on aluminium extrusions across the first. The bottom stage moves the paper, clipped on with a binder clip, and the top stage carries the pen, held in a yellow mount on a third motor. Then we drove it from a laptop with G-code.",p:[["s6","The X-Y setup next to the squares it drew"],["s7","The pen drawing a square from G-code commands"],["s8","Sending G-code commands from the laptop"]]}
+];
+document.getElementById('steps0').innerHTML=starter.map((s,i)=>`<div class="step"><div><h3><em>${i+1}</em>${s.t}</h3><p>${s.d}</p></div><div class="shots${s.wide?' cad':''}">${s.p.map(shot).join('')}</div></div>`).join('');
 document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="step"><div><h3><em>${i+1}</em>${s.t}</h3><p>${s.d}</p></div><div class="shots">${s.p.map(shot).join('')}</div></div>`).join('');
 document.getElementById('results').innerHTML=results.map(shot).join('');
 const cad=[
