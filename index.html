@@ -104,6 +104,21 @@ ul.how{padding-left:1.1em;margin:0}ul.how li{margin-bottom:8px}ul.how li::marker
 @media(max-width:600px){.cmp{min-width:0}}
 pre.code{background:#0f1b2d;color:#e6ecf4;border-radius:8px;padding:14px 16px;margin:12px 0 0;font:14.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}
 pre.code .c{color:#8fa3bb}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:8px}
+.flow div{background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--red);border-radius:8px;padding:12px 14px}
+.flow b{display:block;font-family:"Barlow Condensed",Barlow,sans-serif;font-size:20px;margin-bottom:4px}.flow span{color:var(--soft);font-size:14.5px;line-height:1.45;display:block}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.4fr);gap:12px;align-items:center}
+.pair figure{margin:0}.pair img{width:100%;border:1px solid var(--line);border-radius:6px}.pair .arrow{font-size:30px;color:var(--redink);font-weight:700}
+.pair .shots.cad{max-width:none}
+.pvgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:none!important}.pvgrid img{max-height:220px!important}
+.codecards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.codecards>div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+.codecards h3{display:flex;gap:10px;align-items:baseline;font-size:22px;margin-bottom:6px}.codecards h3 em{font-style:normal;color:var(--redink)}
+.codecards pre.code{font-size:12.5px;line-height:1.5;max-height:360px}
+code{font:0.92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:color-mix(in srgb,var(--ink) 8%,transparent);padding:1px 5px;border-radius:4px}
+pre.code code{background:none;padding:0}
+@media(max-width:960px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.codecards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.flow{grid-template-columns:minmax(0,1fr)}.pair{grid-template-columns:minmax(0,1fr)}.pair .arrow{transform:rotate(90deg);justify-self:center}}
 .shots.cad{grid-template-columns:minmax(0,1fr);max-width:620px}
 .shots.cad img{aspect-ratio:auto;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:6px;max-height:420px}
 
@@ -286,7 +301,7 @@ G1 X0  Y0</pre>
       <li><b>Y axis.</b> The bed rides on extrusion rails and is pulled back and forth by a stepper motor through a timing belt and an idler pulley.</li>
       <li><b>X axis.</b> A raised gantry carries the tool head side to side, driven by a second stepper motor and belt.</li>
       <li><b>Tool head.</b> A 3D-printed holder carries the pen and the knife side by side, with its own motor mount for raising and lowering the tool.</li>
-      <li><b>Electronics.</b> The stepper motors are wired to a microcontroller board with stepper drivers, which runs the drawing paths.</li>
+      <li><b>Electronics and software.</b> The stepper motors are wired to a microcontroller board with stepper drivers. Our Python program turns a picture into G-code, and a laptop running Repetier-Host streams it to the board (see <a href="#cutter-code">The software</a> below).</li>
     </ul>
     <div>
       <h3 style="margin-bottom:14px">Design timeline in Onshape</h3>
@@ -322,10 +337,152 @@ G1 X0  Y0</pre>
     </tbody>
   </table></div>
 
+  <div class="sub" id="cutter-code"><h2>The software: from picture to G-code</h2>
+    <p>The robot doesn't know what a drawing is. It only follows G-code moves. We wrote a Python program, <b>sticker_processor.py</b>, that takes any picture (PNG, JPG or SVG) and writes all the G-code the robot needs to draw it with the pen and then cut it out as a sticker with the knife. We went through five versions of it during the project.</p></div>
+
+  <div class="flow">
+    <div><b>1 · Load</b><span>Read the image, flatten transparency onto white and threshold it into a black/white "ink" mask (Otsu picks the cutoff automatically). Tiny specks are dropped.</span></div>
+    <div><b>2 · Pen paths</b><span>Thick solid shapes are hatched with parallel lines and outlined on their true edge. Thin lines are skeletonized, so the pen draws each stroke once.</span></div>
+    <div><b>3 · Cut line</b><span>Merge all the ink, grow it 4 mm outward, smooth it and round the corners so a drag knife can follow it.</span></div>
+    <div><b>4 · Fit &amp; order</b><span>Scale to the requested size on the 110 × 210 mm bed, then order the strokes nearest-first to cut down on travel moves.</span></div>
+    <div><b>5 · Write files</b><span><code>_draw</code>, <code>_cut</code> and <code>_combined.gcode</code>, plus a <code>_preview.svg</code> to check before running.</span></div>
+  </div>
+
+  <div class="mathblock">
+    <div class="pair">
+      <figure><img src="media/c1-in-gear.jpg" alt="The input gear image" style="background:#fff"><figcaption>Input: gear.png</figcaption></figure>
+      <span class="arrow" aria-hidden="true">→</span>
+      <figure><div class="shots cad" id="gearpv"></div><figcaption>Output preview: black = pen, red = knife</figcaption></figure>
+    </div>
+    <div>
+      <h3>What the program produces</h3>
+      <p>For the gears, the program hatched both solid gears at 45°, outlined them, skipped the holes in the middle, and put one smooth cut line 4 mm outside the whole design. That's 1,082 G1 lines for the pen and 421 for the knife, all generated by the program instead of typed by hand like in the starter project.</p>
+      <p>More previews from our runs:</p>
+      <div class="shots cad pvgrid" id="pvgrid"></div>
+    </div>
+  </div>
+
+  <div class="sub"><h3 style="font-size:28px">Key pieces of the code</h3></div>
+  <div class="codecards">
+    <div>
+      <h3><em>A</em> The sticker outline in four buffers</h3>
+      <p class="note">Growing a shape outward and then shrinking it back ("closing") fills gaps and inside corners. Shrinking then growing ("opening") rounds the outside corners. The result is one smooth line exactly <code>offset</code> mm outside the art, which is easy for a drag knife to follow.</p>
+      <pre class="code">shape = unary_union(parts)          # every ink blob, merged
+quad = 16                           # segments per quarter circle
+
+# CLOSING: grow by (offset + smooth), then shrink by smooth. Net growth is
+# exactly `offset`, but gaps narrower than 2*smooth are bridged and sharp
+# inside corners are filled.
+shape = shape.buffer(offset + smooth, quad_segs=quad).buffer(-smooth, quad_segs=quad)
+# OPENING: shrink then grow by smooth to round off sharp outside corners
+# and drop any thin spikes.
+if smooth &gt; 0:
+    shape = shape.buffer(-smooth, quad_segs=quad).buffer(smooth, quad_segs=quad)</pre>
+    </div>
+    <div>
+      <h3><em>B</em> Hatching a solid shape</h3>
+      <p class="note">Rotate the shape so the hatch runs horizontal, sweep a line down through it every <code>spacing</code> mm, keep only the parts inside the shape (holes are skipped automatically), then rotate back. Spacing is 0.8 × the pen width, so neighbouring lines overlap and the fill has no white gaps.</p>
+      <pre class="code">def hatch_polygon(poly, spacing, angle_deg):
+    rot = affinity.rotate(poly, -angle_deg, origin=(0, 0))
+    minx, miny, maxx, maxy = rot.bounds
+    lines = []
+    y = miny + spacing / 2.0
+    while y &lt; maxy:
+        hit = LineString([(minx - 1.0, y), (maxx + 1.0, y)]).intersection(rot)
+        for seg in getattr(hit, &quot;geoms&quot;, [hit]):
+            if seg.geom_type == &quot;LineString&quot; and seg.length &gt; 0:
+                back = affinity.rotate(seg, angle_deg, origin=(0, 0))
+                lines.append(np.array(back.coords))
+        y += spacing
+    return lines</pre>
+    </div>
+    <div>
+      <h3><em>C</em> Writing the G-code</h3>
+      <p class="note">For every path: lift, travel, lower, then draw. If the next stroke starts within <code>join_tol</code> (0.3 mm) of where the last one ended, the tool stays down. That stitches the tiny breaks from skeleton tracing back together and saves a lot of up/down moves. The <code>sx, sy</code> shift is how the knife lines up with the drawing: the knife sits 47.14 mm from the pen on the head, so the cut file is shifted by that amount.</p>
+      <pre class="code">for p in paths:
+    x0, y0 = p[0]
+    near_last = last is not None and math.hypot(x0 - last[0], y0 - last[1]) &lt;= join_tol
+    if tool_down and near_last:          # next stroke starts right here:
+        out.append(f&quot;G1 X{x0 - sx:.3f} Y{y0 - sy:.3f} F{feed_xy:.0f}&quot;)   # keep the tool down
+    else:
+        if tool_down:
+            out.append(f&quot;G0 Z{z_up:.3f} F{feed_z:.0f}&quot;)                   # lift
+        out.append(f&quot;G0 X{x0 - sx:.3f} Y{y0 - sy:.3f} F{feed_travel:.0f}&quot;)  # travel
+        out.append(f&quot;G1 Z{z_down:.3f} F{feed_z:.0f}&quot;)                     # lower
+        tool_down = True
+    for x, y in p[1:]:
+        out.append(f&quot;G1 X{x - sx:.3f} Y{y - sy:.3f} F{feed_xy:.0f}&quot;)      # draw / cut
+    last = p[-1]</pre>
+    </div>
+    <div>
+      <h3>What the output looks like</h3>
+      <p class="note">The first lines of <code>gear_draw.gcode</code>. M92 sets the steps per mm, Z0.5 is pen up and Z0 is pen down. In the combined file, an <code>@pause</code> line between the pen and knife sections tells Repetier-Host to stop so we can swap tools.</p>
+      <pre class="code">; PEN: drawing
+G21 ; millimetres
+M92 X80 Y80 Z400 ; steps per mm
+G0 Z0.500 F800
+G0 X15.971 Y23.245 F5000
+G1 Z0.000 F800
+G1 X23.570 Y30.843 F1500
+G0 Z0.500 F800
+G0 X22.943 Y31.065 F5000
+G1 Z0.000 F800
+G1 X15.653 Y23.775 F1500
+G0 Z0.500 F800
+...
+<span class="c">@pause Swap pen for knife, then resume</span>
+<span class="c">; KNIFE: sticker outline</span></pre>
+    </div>
+  </div>
+
+  <div class="two" style="margin-top:40px">
+    <div>
+      <h3 style="margin-bottom:12px">Five versions</h3>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Version</th><th>What changed</th></tr></thead>
+        <tbody>
+          <tr><td>v1</td><td>First full pipeline: image in, pen + knife G-code and an SVG preview out.</td></tr>
+          <tr><td>v2</td><td>Solid shapes hatch as one whole shape. Before, thick letters split into hatched islands plus single lines with forked ends.</td></tr>
+          <tr><td>v3</td><td>Small solid shapes (dots, squares, stars) are filled too, and every solid shape gets an outline on its true edge.</td></tr>
+          <tr><td>v4</td><td>Finer path tolerance (0.05 → 0.005 mm) and sharp corners by default, for more detail.</td></tr>
+          <tr><td>v5</td><td>Brightness-based hatching (darker = denser lines), oval and rounded-rectangle cut shapes, mirror flips, and a no-pause option.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:12px">Machine settings in the code</h3>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Setting</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Bed size</td><td>110 × 210 mm</td></tr>
+          <tr><td>Steps per mm (M92)</td><td>X 80, Y 80, Z 400</td></tr>
+          <tr><td>Pen height</td><td>up 0.5 mm, down 0 mm</td></tr>
+          <tr><td>Knife height</td><td>up 3 mm, down 11.2 mm</td></tr>
+          <tr><td>Knife offset from pen</td><td>47.14 mm in Y</td></tr>
+          <tr><td>Speeds</td><td>draw 1,200, cut 300, travel 5,000 mm/min</td></tr>
+          <tr><td>Pen width / hatch</td><td>0.5 mm pen, 0.4 mm spacing at 45°</td></tr>
+          <tr><td>Cut line</td><td>4 mm outside the art, 6 mm overlap past the start</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note" style="margin-top:10px">These are the program's defaults in v5. Individual runs changed some of them (the gear file draws at 1,500 mm/min, for example). The 6 mm overlap makes the knife cut past its starting point, so the start and end of the cut meet cleanly.</p>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:24px">
+    <a class="dl" href="media/sticker-cutter-code.zip" download>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><b>Download the code (sticker-cutter-code.zip, 0.7 MB)</b><small>All 5 versions of the Python program, plus example inputs, G-code and previews</small></span>
+    </a>
+    <a class="dl" href="https://github.com/abdias1224/abdias1224.github.io/blob/main/code/sticker-cutter/sticker_processor_v5.py" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><b>Read the code on GitHub</b><small>sticker_processor_v5.py, 1,282 lines, fully commented</small></span>
+    </a>
+  </div>
+
   <div class="sub"><h2>Results and what we learned</h2></div>
   <div class="two">
     <div>
-      <p>Our early test drawings only had the outline and a few widely spaced fill lines. As we tuned the machine, the fill lines got tighter, straighter and more even, and the drawings went from simple gears to detailed cartoon portraits with fine shading.</p>
+      <p>Our early test drawings only had the outline and a few widely spaced fill lines. As we tuned the machine and improved the software, the fill lines got tighter, straighter and more even, and the drawings went from simple gears to detailed cartoon portraits with fine shading.</p>
       <p>Main takeaways:</p>
       <ul class="how">
         <li><b>Belt tension matters.</b> A loose belt shows up right away as wobbly lines and gaps in the shading.</li>
@@ -651,6 +808,8 @@ const starter=[
 ];
 document.getElementById('steps0').innerHTML=starter.map((s,i)=>`<div class="step"><div><h3><em>${i+1}</em>${s.t}</h3><p>${s.d}</p></div><div class="shots${s.wide?' cad':''}">${s.p.map(shot).join('')}</div></div>`).join('');
 document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="step"><div><h3><em>${i+1}</em>${s.t}</h3><p>${s.d}</p></div><div class="shots">${s.p.map(shot).join('')}</div></div>`).join('');
+document.getElementById('gearpv').innerHTML=shot(['c1-pv-gear','Program output preview for the gears: hatched pen fill in black, knife cut line in red']);
+document.getElementById('pvgrid').innerHTML=[['c1-pv-robot','Preview: robot arm icon with hatched fill and cut line'],['c1-pv-smile','Preview: smiley face with hatched fill and cut line'],['c1-pv-me360','Preview: bold ME360 text with a rounded cut line'],['c1-pv-me360-outline','Preview: outlined ME360 text with a cut line']].map(shot).join('');
 document.getElementById('results').innerHTML=results.map(shot).join('');
 const cad=[
  {t:"Full assembly",d:"The base plate, the two wheels, the axle and the gear-side carriage mated together. The wheels spin on revolute mates, and a gear relation links the drive.",p:[["c2-assembly","Carriage assembly in Onshape: base plate, two spoked wheels, axle and carriage"]]},

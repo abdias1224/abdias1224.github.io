@@ -9,3 +9,5 @@ Portfolio site for ENG360 at Boston University, published with GitHub Pages.
 3. Shipping Container Door Linkage: a four-bar linkage compared across Math Illustrations, the original Onshape model and a revised Onshape model
 
 The site is a single `index.html`, with photos, videos and CAD files in `media/`.
+
+The Cutter Robot software (`sticker_processor.py`, versions 1 to 5, which turns a picture into pen and knife G-code) is in [`code/sticker-cutter/`](code/sticker-cutter/).
